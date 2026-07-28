@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "provider": "python",
+  "packages": {
+    "python": "3.11"
+  },
+  "steps": {
+    "build": {
+      "commands": ["...", "python -m hidenum.fetch_model"]
+    }
+  },
+  "deploy": {
+    "startCommand": "python -m hidenum.bot"
+  }
+}

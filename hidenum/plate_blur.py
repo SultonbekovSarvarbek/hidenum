@@ -19,6 +19,11 @@ import onnxruntime as ort
 from PIL import Image, ImageOps
 
 MODEL_PATH = Path(os.getenv("MODEL_PATH", "models/license-plate-v1m.onnx"))
+MODEL_URL = os.getenv(
+    "MODEL_URL",
+    "https://huggingface.co/morsetechlab/yolov11-license-plate-detection"
+    "/resolve/main/license-plate-finetune-v1m.onnx",
+)
 CONF_THRESHOLD = float(os.getenv("CONF_THRESHOLD", "0.25"))
 IOU_THRESHOLD = float(os.getenv("IOU_THRESHOLD", "0.45"))
 
@@ -56,7 +61,7 @@ def get_session() -> ort.InferenceSession:
             if not MODEL_PATH.exists():
                 raise FileNotFoundError(
                     f"Model weights not found at {MODEL_PATH}. "
-                    "Run scripts/download_model.sh first."
+                    "Run: python -m hidenum.fetch_model"
                 )
             _session = ort.InferenceSession(
                 str(MODEL_PATH), providers=["CPUExecutionProvider"]
