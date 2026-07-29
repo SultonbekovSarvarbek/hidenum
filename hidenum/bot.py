@@ -107,6 +107,18 @@ def _fmt_stats(s: stats.Snapshot) -> str:
 
 async def stats_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     user = update.effective_user
+
+    if user and not ADMIN_IDS:
+        # Nobody is configured yet, so silence would look like a broken bot.
+        # Telling a user their own id gives nothing away and is what they need
+        # to fill ADMIN_IDS in.
+        log.warning("/stats requested but ADMIN_IDS is empty")
+        await update.message.reply_text(
+            f"Статистика пока никому не открыта.\nТвой Telegram id: {user.id}\n"
+            "Пропиши его в переменную ADMIN_IDS и перезапусти бота."
+        )
+        return
+
     if not user or user.id not in ADMIN_IDS:
         # Stay quiet for everyone else - no reason to advertise the command.
         log.info("ignored /stats from user=%s", user.id if user else "?")
